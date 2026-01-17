@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dampak Perkembangan Teknologi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a1a;
+            color: #e0e0ff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Navigation */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(10, 10, 30, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 10, 255, 0.2);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4d7cfe;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #00b7ff;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #0d1b3e, #1a3b8b);
+            color: #e0e0ff;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: linear-gradient(45deg, #1a3b8b, #4d7cfe);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(77, 124, 254, 0.4);
+        }
+        
+        /* Slides */
+        .slides-container {
+            margin-top: 100px;
+            position: relative;
+            min-height: calc(100vh - 180px);
+        }
+        
+        .slide {
+            display: none;
+            padding: 40px;
+            background: rgba(15, 20, 40, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 20, 100, 0.3);
+            animation: fadeIn 0.8s ease-out;
+            margin-bottom: 30px;
+            border: 1px solid rgba(77, 124, 254, 0.2);
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-title {
+            color: #4d7cfe;
+            font-size: 32px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4d7cfe;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .slide-title i {
+            color: #00b7ff;
+        }
+        
+        .slide-content {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: #00b7ff;
+            font-weight: bold;
+        }
+        
+        .point-list {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .point-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        .positive {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .negative {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .impact-column {
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .positive-column {
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+        
+        .negative-column {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+        
+        .column-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .positive-column .column-title {
+            color: #2ecc71;
+        }
+        
+        .negative-column .column-title {
+            color: #e74c3c;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #0d1b3e, #1a237e);
+            border-radius: 15px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #a0b4ff;
+            border: 2px dashed #4d7cfe;
+        }
+        
+        .image-placeholder i {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        
+        /* Slide Navigation */
+        .slide-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-arrow {
+            background: linear-gradient(45deg, #0d1b3e, #1a3b8b);
+            color: #e0e0ff;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .nav-arrow:hover {
+            background: linear-gradient(45deg, #1a3b8b, #4d7cfe);
+            transform: scale(1.1);
+        }
+        
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #1a237e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background-color: #4d7cfe;
+            transform: scale(1.3);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(77, 124, 254, 0.3);
+            color: #a0b4ff;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .slide {
+                padding: 25px;
+            }
+            
+            .slide-title {
+                font-size: 26px;
+            }
+            
+            .impact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .column-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-microchip"></i>
+            <span>Teknologi Informasi</span>
+        </div>
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i> Kembali ke Beranda
+            </a>
+            <a href="aktivitas.html" class="nav-btn">
+                <i class="fas fa-tasks"></i> Aktivitas
+            </a>
+        </div>
+    </div>
+    
+    <!-- Slides Container -->
+    <div class="container">
+        <div class="slides-container">
+            <!-- Slide 1: Pengantar -->
+            <div class="slide active" id="slide1">
+                <h1 class="slide-title">
+                    <i class="fas fa-rocket"></i> Dampak Perkembangan Teknologi
+                </h1>
+                <div class="slide-content">
+                    <p>Revolusi Industri 4.0 telah mengubah banyak aspek kehidupan kita. Kolaborasi antara teknologi informasi dan komunikasi dengan industri menciptakan era baru yang penuh dengan peluang dan tantangan.</p>
+                    <p>Di sekolah, kita bisa lihat perubahan alat praktik dari manual menjadi berbasis komputer. Contohnya pada kompetensi keahlian Teknik Permesinan, dari mesin manual ke CNC (Computer Numerical Control).</p>
+                </div>
+                <div class="image-placeholder">
+                    <i class="fas fa-industry"></i>
+                    <p>Revolusi Industri 4.0 - Kolaborasi Teknologi dan Industri</p>
+                </div>
+                <p class="slide-content">Mari kita eksplorasi dampak positif dan negatif dari perkembangan teknologi ini!</p>
+            </div>
+            
+            <!-- Slide 2: Dampak Positif -->
+            <div class="slide" id="slide2">
+                <h1 class="slide-title">
+                    <i class="fas fa-thumbs-up"></i> Dampak Positif Perkembangan Teknologi
+                </h1>
+                <div class="slide-content">
+                    <p>Perkembangan teknologi membawa banyak manfaat dalam berbagai aspek kehidupan:</p>
+                </div>
+                
+                <div class="impact-grid">
+                    <div class="impact-column positive-column">
+                        <h3 class="column-title">
+                            <i class="fas fa-bolt"></i> Kemudahan Akses Informasi
+                        </h3>
+                        <ul class="point-list">
+                            <li>Informasi dapat diakses <span class="positive">kapan saja dan di mana saja</span></li>
+                            <li>Memudahkan validasi kebenaran informasi</li>
+                            <li>Perangkat canggih membantu akses informasi cepat</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="impact-column positive-column">
+                        <h3 class="column-title">
+                            <i class="fas fa-chart-line"></i> Efektivitas Produksi
+                        </h3>
+                        <ul class="point-list">
+                            <li>Otomatisasi berbasis komputer meningkatkan hasil produksi</li>
+                            <li>Promosi online lebih efektif menarik pelanggan</li>
+                            <li>Produksi jasa juga meningkat dengan teknologi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Dampak Positif Lanjutan -->
+            <div class="slide" id="slide3">
+                <h1 class="slide-title">
+                    <i class="fas fa-briefcase"></i> Dampak Positif: Peluang Kerja & Wirausaha
+                </h1>
+                <div class="slide-content">
+                    <p>Revolusi Industri 4.0 membuka banyak peluang baru di bidang pekerjaan dan wirausaha:</p>
+                </div>
+                
+                <div class="impact-grid">
+                    <div class="impact-column positive-column">
+                        <h3 class="column-title">
+                            <i class="fas fa-user-tie"></i> Profesi Baru
+                        </h3>
+                        <ul class="point-list">
+                            <li><span class="positive">Content Creator</span> - Membuat konten digital</li>
+                            <li><span class="positive">Web Developer</span> - Mengembangkan website</li>
+                            <li><span class="positive">Graphic Designer</span> - Desain visual digital</li>
+                            <li>Data Analyst, Digital Marketer, dll.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="impact-column positive-column">
+                        <h3 class="column-title">
+                            <i class="fas fa-lightbulb"></i> Wirausaha & Industri Kreatif
+                        </h3>
+                        <ul class="point-list">
+                            <li>Era digital membuka peluang wirausaha baru</li>
+                            <li>Industri kreatif berkembang pesat</li>
+                            <li><span class="positive">Siswa SMK</span> memiliki kesempatan lebih luas</li>
+                            <li>Bisnis online semakin mudah diakses</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="image-placeholder">
+                    <i class="fas fa-laptop-code"></i>
+                    <p>Peluang kerja baru di era digital</p>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Dampak Negatif -->
+            <div class="slide" id="slide4">
+                <h1 class="slide-title">
+                    <i class="fas fa-exclamation-triangle"></i> Dampak Negatif Perkembangan Teknologi
+                </h1>
+                <div class="slide-content">
+                    <p>Selain dampak positif, perkembangan teknologi juga membawa beberapa tantangan dan risiko:</p>
+                </div>
+                
+                <div class="impact-grid">
+                    <div class="impact-column negative-column">
+                        <h3 class="column-title">
+                            <i class="fas fa-shield-alt"></i> Kejahatan Siber
+                        </h3>
+                        <ul class="point-list">
+                            <li><span class="negative">Hacking</span> - Peretasan sistem</li>
+                            <li><span class="negative">Phishing</span> - Penipuan data sensitif</li>
+                            <li><span class="negative">Malware</span> - Software berbahaya</li>
+                            <li><span class="negative">Cyber Bullying</span> - Perundungan online</li>
+                            <li>Pembobolan rekening melalui internet banking</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="impact-column negative-column">
+                        <h3 class="column-title">
+                            <i class="fas fa-money-bill-wave"></i> Biaya Investasi Besar
+                        </h3>
+                        <ul class="point-list">
+                            <li>Perusahaan butuh biaya tinggi untuk pembaruan alat</li>
+                            <li>Pelatihan karyawan memerlukan investasi</li>
+                            <li>Infrastruktur teknologi mahal</li>
+                            <li>Pemeliharaan sistem berkala</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Dampak Negatif Lanjutan & Kesimpulan -->
+            <div class="slide" id="slide5">
+                <h1 class="slide-title">
+                    <i class="fas fa-leaf"></i> Dampak Lingkungan & Kesimpulan
+                </h1>
+                
+                <div class="impact-grid">
+                    <div class="impact-column negative-column">
+                        <h3 class="column-title">
+                            <i class="fas fa-trash"></i> Sampah Elektronik
+                        </h3>
+                        <ul class="point-list">
+                            <li>Komponen elektronik mengandung bahan berbahaya</li>
+                            <li><span class="negative">Merkuri, timbal</span> mencemari lingkungan</li>
+                            <li>Sampah elektronik termasuk limbah B3</li>
+                            <li>Pengelolaannya masih menjadi tantangan</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="impact-column">
+                        <h3 class="column-title" style="color: #4d7cfe;">
+                            <i class="fas fa-balance-scale"></i> Kesimpulan
+                        </h3>
+                        <ul class="point-list">
+                            <li>Teknologi meningkatkan <span class="positive">efisiensi dan peluang</span></li>
+                            <li>Waspada terhadap <span class="negative">kejahatan siber dan dampak lingkungan</span></li>
+                            <li>Perlu keseimbangan dalam pemanfaatan teknologi</li>
+                            <li>Gunakan teknologi dengan bijak dan bertanggung jawab</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="image-placeholder">
+                    <i class="fas fa-recycle"></i>
+                    <p>Pengelolaan sampah elektronik yang bertanggung jawab</p>
+                </div>
+                
+                <div class="slide-content" style="margin-top: 20px; text-align: center;">
+                    <p><span class="highlight">Revolusi Industri 4.0 memberikan kita alat yang kuat. Tergantung bagaimana kita menggunakannya!</span></p>
+                </div>
+            </div>
+            
+            <!-- Slide Navigation -->
+            <div class="slide-nav">
+                <button class="nav-arrow" id="prev-slide">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="nav-arrow" id="next-slide">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Slide Indicators -->
+            <div class="slide-indicators" id="slide-indicators">
+                <!-- Indicators will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>Presentasi Dampak Perkembangan Teknologi | Berdasarkan Materi Revolusi Industri 4.0</p>
+        <p>© 2023 Teknologi Informasi - SMK</p>
+    </div>
+
+    <script>
+        // Slide Management
+        const slides = document.querySelectorAll('.slide');
+        const indicatorsContainer = document.getElementById('slide-indicators');
+        const prevBtn = document.getElementById('prev-slide');
+        const nextBtn = document.getElementById('next-slide');
+        let currentSlide = 0;
+        
+        // Create indicators
+        slides.forEach((_, index) => {
+            const indicator = document.createElement('div');
+            indicator.classList.add('indicator');
+            if (index === 0) indicator.classList.add('active');
+            indicator.addEventListener('click', () => goToSlide(index));
+            indicatorsContainer.appendChild(indicator);
+        });
+        
+        // Update slide display
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            
+            // Update indicators
+            document.querySelectorAll('.indicator').forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        // Go to specific slide
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlide();
+        }
+        
+        // Next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlide();
+        }
+        
+        // Previous slide
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlide();
+        }
+        
+        // Event listeners
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+    </script>
+</body>
+</html>

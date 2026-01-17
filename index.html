@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dampak Perkembangan Teknologi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+            color: #e0e0ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(10, 10, 30, 0.7);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 20, 100, 0.3);
+            border: 1px solid rgba(77, 124, 254, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(77, 124, 254, 0.1) 0%, transparent 70%);
+        }
+        
+        .main-title {
+            font-size: 42px;
+            color: #4d7cfe;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(77, 124, 254, 0.3);
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #a0b4ff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        /* Cards Container */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            background: rgba(15, 20, 40, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 20, 100, 0.2);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(77, 124, 254, 0.2);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4d7cfe, #00b7ff);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(77, 124, 254, 0.3);
+            border-color: rgba(77, 124, 254, 0.5);
+        }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0d1b3e, #1a3b8b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 36px;
+            color: #4d7cfe;
+            box-shadow: 0 8px 20px rgba(0, 20, 100, 0.3);
+        }
+        
+        .card-title {
+            font-size: 28px;
+            color: #4d7cfe;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(77, 124, 254, 0.3);
+        }
+        
+        .card-content {
+            flex-grow: 1;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 17px;
+        }
+        
+        .card-content ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .card-content li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        .highlight {
+            color: #00b7ff;
+            font-weight: bold;
+        }
+        
+        .card-button {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(45deg, #0d1b3e, #1a3b8b);
+            color: #e0e0ff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: auto;
+        }
+        
+        .card-button:hover {
+            background: linear-gradient(45deg, #1a3b8b, #4d7cfe);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(77, 124, 254, 0.4);
+        }
+        
+        /* Aktivitas Card Styling */
+        .activity-tasks {
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #4d7cfe;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(30, 35, 70, 0.5);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .task-item:hover {
+            background: rgba(40, 45, 80, 0.7);
+            transform: translateX(5px);
+        }
+        
+        .task-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(77, 124, 254, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #4d7cfe;
+        }
+        
+        .task-text {
+            flex-grow: 1;
+        }
+        
+        .task-title {
+            font-weight: 600;
+            color: #e0e0ff;
+            margin-bottom: 5px;
+        }
+        
+        .task-desc {
+            font-size: 14px;
+            color: #a0b4ff;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(77, 124, 254, 0.3);
+            color: #a0b4ff;
+            font-size: 14px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .footer-link {
+            color: #4d7cfe;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #00b7ff;
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-title {
+                font-size: 32px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .card-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="main-title">
+                <i class="fas fa-microchip"></i> Dampak Perkembangan Teknologi
+            </h1>
+            <p class="subtitle">
+                Eksplorasi menyeluruh tentang Revolusi Industri 4.0 dan pengaruhnya terhadap kehidupan kita. 
+                Pelajari dampak positif dan negatif perkembangan teknologi serta siapkan diri untuk menghadapi era digital.
+            </p>
+        </div>
+        
+        <!-- Cards Container -->
+        <div class="cards-container">
+            <!-- Card 1: Tujuan Pembelajaran -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h2 class="card-title">Tujuan Pembelajaran</h2>
+                <div class="card-content">
+                    <p>Setelah mempelajari materi ini, siswa diharapkan mampu:</p>
+                    <ul>
+                        <li>Memahami konsep <span class="highlight">Revolusi Industri 4.0</span> dan penerapannya</li>
+                        <li>Mengidentifikasi <span class="highlight">dampak positif</span> perkembangan teknologi</li>
+                        <li>Mengenal <span class="highlight">dampak negatif</span> yang perlu diwaspadai</li>
+                        <li>Memanfaatkan teknologi untuk menyelesaikan tugas sehari-hari</li>
+                        <li>Mengantisipasi risiko kejahatan siber dan dampak lingkungan</li>
+                        <li>Mengembangkan keterampilan yang relevan dengan era digital</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #a0b4ff;">
+                        "Teknologi adalah alat yang kuat, tetapi bagaimana kita menggunakannya yang menentukan hasilnya."
+                    </p>
+                </div>
+                <button class="card-button" onclick="showLearningGoals()">
+                    <i class="fas fa-book-open"></i> Pelajari Lebih Lanjut
+                </button>
+            </div>
+            
+            <!-- Card 2: Slide Presentasi -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <h2 class="card-title">Slide Presentasi</h2>
+                <div class="card-content">
+                    <p>Akses presentasi lengkap tentang Dampak Perkembangan Teknologi yang mencakup:</p>
+                    <ul>
+                        <li>Pengantar <span class="highlight">Revolusi Industri 4.0</span></li>
+                        <li>Dampak positif: <span class="highlight">akses informasi, efektivitas produksi</span></li>
+                        <li>Peluang kerja baru di era digital</li>
+                        <li>Dampak negatif: <span class="highlight">kejahatan siber, biaya investasi</span></li>
+                        <li>Masalah lingkungan: <span class="highlight">sampah elektronik</span></li>
+                        <li>Kesimpulan dan rekomendasi</li>
+                    </ul>
+                    <p style="margin-top: 15px;">
+                        Presentasi dilengkapi dengan navigasi yang mudah, visual menarik, dan konten yang sesuai dengan materi pembelajaran.
+                    </p>
+                </div>
+                <a href="presentasi.html" class="card-button">
+                    <i class="fas fa-play-circle"></i> Mulai Presentasi
+                </a>
+            </div>
+            
+            <!-- Card 3: Aktivitas -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h2 class="card-title">Aktivitas Pembelajaran</h2>
+                <div class="card-content">
+                    <p>Tingkatkan pemahaman Anda melalui berbagai aktivitas interaktif:</p>
+                    
+                    <div class="activity-tasks">
+                        <div class="task-item">
+                            <div class="task-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="task-text">
+                                <div class="task-title">Tugas Individu</div>
+                                <div class="task-desc">Identifikasi dampak positif & negatif Revolusi Industri 4.0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-item">
+                            <div class="task-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="task-text">
+                                <div class="task-title">Kuis Interaktif</div>
+                                <div class="task-desc">Uji pemahaman dengan soal pilihan ganda</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-item">
+                            <div class="task-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="task-text">
+                                <div class="task-title">Diskusi Kelompok</div>
+                                <div class="task-desc">Bahasa studi kasus penerapan teknologi</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 15px;">
+                        Aktivitas dirancang untuk mengasah kemampuan analisis dan penerapan konsep dalam situasi nyata.
+                    </p>
+                </div>
+                <a href="aktivitas.html" class="card-button">
+                    <i class="fas fa-rocket"></i> Mulai Aktivitas
+                </a>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Materi Pembelajaran: Dampak Perkembangan Teknologi | Revolusi Industri 4.0</p>
+            <p>© 2023 Teknologi Informasi - Sekolah Menengah Kejuruan</p>
+            <div class="footer-links">
+                <a href="index.html" class="footer-link">Beranda</a>
+                <a href="presentasi.html" class="footer-link">Presentasi</a>
+                <a href="aktivitas.html" class="footer-link">Aktivitas</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menampilkan detail tujuan pembelajaran
+        function showLearningGoals() {
+            alert("Tujuan Pembelajaran:\n\n1. Memahami Revolusi Industri 4.0\n2. Mengidentifikasi dampak positif teknologi\n3. Mengenal dampak negatif teknologi\n4. Memanfaatkan teknologi dengan bijak\n5. Mengantisipasi risiko digital\n6. Mengembangkan keterampilan era digital");
+        }
+        
+        // Animasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 200));
+            });
+        });
+    </script>
+</body>
+</html>
